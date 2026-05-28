@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTube Clone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">YouTube</div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search videos">
+        </div>
+
+        <div class="profile">User</div>
+    </div>
+
+    <div class="sidebar">
+        <a href="#">🏠 Home</a>
+        <a href="#">🔥 Trending</a>
+        <a href="#">📺 Subscriptions</a>
+        <a href="#">🎮 Gaming</a>
+        <a href="#">🎵 Music</a>
+        <a href="#">⚙ Settings</a>
+    </div>
+
+    <div class="main-content">
+
+        <div class="video-grid">
+
+            {% for video in videos %}
+
+            <div class="video-card">
+                <img src="{{ video.thumbnail }}">
+
+                <div class="video-info">
+                    <h3>{{ video.title }}</h3>
+                    <p>{{ video.channel }}</p>
+                    <span>{{ video.views }}</span>
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
